@@ -37,8 +37,15 @@ configure a different band.
 Add plugins to Grafana in `docker-compose.yml` under  `GF_INSTALL_PLUGINS`. here's available plugins: https://grafana.com/plugins
 ### PostgreSQL
 The DB needs a bit of tuning to increase performance which is automatically done by [`timescaledb-tune`](https://docs.timescale.com/v1.2/getting-started/configuring) here: `configuration/postgresql/initdb/005-postgresql-tuning.sh`
-
-
+### Node-RED
+It is recommended to use [Node-RED](https://nodered.org/docs/user-guide/projects/) to manage your flow files. In order to activate Projects you have to enable them in the `settings.json`. Since data from the Node-RED container is a Docker Volume, we can locate the file by using `docker volume inspect lorawan-stack_nodered-data` and look for the `Mountpoint`. Go to the mountpoint folder and enable projects by editting the `settings.json`
+```
+   editorTheme: {
+       projects: {
+           enabled: true
+       }
+   },
+```
 ## Requirements
 
 Before using this `docker-compose.yml` file, make sure you have [Docker](https://www.docker.com/community-edition)
